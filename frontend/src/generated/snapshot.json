@@ -1,0 +1,304 @@
+{
+  "meta": {
+    "latest_fetched_at": "2026-12-03T05:47:48.455Z",
+    "alert_count": 40,
+    "sender_count": 9,
+    "state_count": 7,
+    "severity_counts": {
+      "Extreme": 2,
+      "Severe": 13,
+      "Moderate": 24,
+      "Minor": 1,
+      "Unknown": 0
+    }
+  },
+  "states": [
+    "Andaman And Nicobar Islands",
+    "Haryana",
+    "Ladakh",
+    "Maharashtra",
+    "Puducherry",
+    "Punjab",
+    "Tamil Nadu"
+  ],
+  "senders": [
+    {
+      "sender": "IMD-Chennai",
+      "count": 13
+    },
+    {
+      "sender": "Andhra-Pradesh-SDMA",
+      "count": 10
+    },
+    {
+      "sender": "Puducherry-SDMA",
+      "count": 4
+    },
+    {
+      "sender": "Andaman-and-Nicobar-SDMA",
+      "count": 4
+    },
+    {
+      "sender": "Punjab-SDMA",
+      "count": 4
+    },
+    {
+      "sender": "Maharashtra-SDMA",
+      "count": 2
+    },
+    {
+      "sender": "Ladakh-SDMA",
+      "count": 1
+    },
+    {
+      "sender": "Kerala-SDMA",
+      "count": 1
+    },
+    {
+      "sender": "Haryana-SDMA",
+      "count": 1
+    }
+  ],
+  "alerts": [
+    {
+      "id": "IN-1796266813396041_41",
+      "feedId": "1796266813396041",
+      "sender": "Puducherry-SDMA",
+      "sent": "2026-12-03T08:32:14+05:30",
+      "msgType": "Update",
+      "source_url": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1796266813396041",
+      "info": [
+        {
+          "language": "en-IN",
+          "category": "Met",
+          "event": "Moderate Rain",
+          "severity": "Moderate",
+          "expires": "2026-12-03T11:00:00+05:30",
+          "headline": "Light to Moderate Rain with Thunderstorm and Lightning is likely to occur at isolated places over Ariyalur, Mayiladuthurai, Nagapattinam, Pudukkottai, Ramanathapuram, Sivaganga, Thanjavur, Thiruvarur, Karaikal in next 3 hours.",
+          "areas": [
+            {
+              "areaDesc": "Karaikal district of Puducherry",
+              "state": "Puducherry"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IN-1796266810466007_43",
+      "feedId": "1796266810466007",
+      "sender": "IMD-Chennai",
+      "sent": "2026-12-03T08:28:25+05:30",
+      "msgType": "Alert",
+      "source_url": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1796266810466007",
+      "info": [
+        {
+          "language": "en-IN",
+          "category": "Met",
+          "event": "Moderate Rain",
+          "severity": "Moderate",
+          "expires": "2026-12-03T11:00:00+05:30",
+          "headline": "Light to Moderate Rain with Thunderstorm and Lightning is likely to occur at isolated places over Ariyalur, Mayiladuthurai, Nagapattinam, Pudukkottai, Ramanathapuram, Sivaganga, Thanjavur, Thiruvarur, Karaikal in next 3 hours.",
+          "areas": [
+            {
+              "areaDesc": "Ariyalur, Mayiladuthurai, Nagapattinam, Pudukkottai, Ramanathapuram, Sivaganga, Thanjavur, Thiruvarur districts of Tamil Nadu",
+              "state": "Tamil Nadu"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IN-1796240017419007_43",
+      "feedId": "1796240017419007",
+      "sender": "IMD-Chennai",
+      "sent": "2026-12-03T01:02:41+05:30",
+      "msgType": "Alert",
+      "source_url": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1796240017419007",
+      "info": [
+        {
+          "language": "en-IN",
+          "category": "Met",
+          "event": "Thunderstorm with Lightning",
+          "severity": "Moderate",
+          "expires": "2026-12-03T04:02:00+05:30",
+          "headline": "Light to Moderate Rain with Thunderstorm with Lightning is likely to occur at isolated places over Coimbatore, Ramanathapuram, Sivaganga, The Nilgiris, Thiruvallur in next 3 hours.",
+          "areas": [
+            {
+              "areaDesc": "Coimbatore, Ramanathapuram, Sivaganga, The Nilgiris, Thiruvallur districts of Tamil Nadu",
+              "state": "Tamil Nadu"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IN-1796228076667007_43",
+      "feedId": "1796228076667007",
+      "sender": "IMD-Chennai",
+      "sent": "2026-12-02T21:44:03+05:30",
+      "msgType": "Alert",
+      "source_url": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1796228076667007",
+      "info": [
+        {
+          "language": "en-IN",
+          "category": "Met",
+          "event": "Moderate Rain",
+          "severity": "Moderate",
+          "expires": "2026-12-03T01:00:00+05:30",
+          "headline": "Light to Moderate Rain with Thunderstorm and Lightning  is very likely to occur at isolated places over Erode, Kallakurichi, Nagapattinam, Namakkal, Pudukkottai, Ramanathapuram, Salem, Thanjavur, Thiruvarur, Thoothukkudi, Tiruppur in next 3 hours.",
+          "areas": [
+            {
+              "areaDesc": "Erode, Kallakurichi, Nagapattinam, Namakkal, Pudukkottai, Ramanathapuram, Salem, Thanjavur, Thiruvarur, Thoothukkudi, Tiruppur districts of Tamil Nadu",
+              "state": "Tamil Nadu"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IN-1796223654729040_40",
+      "feedId": "1796223654729040",
+      "sender": "Ladakh-SDMA",
+      "sent": "2026-12-02T20:30:54+05:30",
+      "msgType": "Alert",
+      "source_url": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1796223654729040",
+      "info": [
+        {
+          "language": "en-IN",
+          "category": "Met",
+          "event": "Thunderstorm",
+          "severity": "Minor",
+          "expires": "2026-12-03T20:20:00+05:30",
+          "headline": "Thunderstrom alert in ladakh 03 dec to 5 dec",
+          "areas": [
+            {
+              "areaDesc": "Kargil,Leh Ladakh districts of Ladakh",
+              "state": "Ladakh"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IN-1796220030911006_6",
+      "feedId": "1796220030911006",
+      "sender": "Kerala-SDMA",
+      "sent": "2026-12-02T19:35:03+05:30",
+      "msgType": "Update",
+      "source_url": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1796220030911006",
+      "info": [
+        {
+          "language": "en-IN",
+          "category": "Met",
+          "event": "Moderate Rain",
+          "severity": "Severe",
+          "expires": "2026-12-02T22:29:00+05:30",
+          "headline": "Moderate Thunderstorm with Moderate rainfall (5-15mm/ hour) and wind speed likely to be 50 Kmph (in Gusts) at one or two places over Ernakulam districts.",
+          "areas": [
+            {
+              "areaDesc": "Muvattupuzha and Piravaom and its surroundings",
+              "state": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IN-1796218230094007_43",
+      "feedId": "1796218230094007",
+      "sender": "IMD-Chennai",
+      "sent": "2026-12-02T18:59:01+05:30",
+      "msgType": "Alert",
+      "source_url": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1796218230094007",
+      "info": [
+        {
+          "language": "en-IN",
+          "category": "Met",
+          "event": "Moderate Rain",
+          "severity": "Moderate",
+          "expires": "2026-12-02T22:00:00+05:30",
+          "headline": "Light to Moderate Rain with light Thunderstorm is likely to occur at isolated places over Dindigul, Kallakurichi, Madurai, Ramanathapuram, Sivaganga, Tenkasi, Theni, Thiruvarur, Virudhunagar in next 3 hours.",
+          "areas": [
+            {
+              "areaDesc": "Dindigul, Kallakurichi, Madurai, Ramanathapuram, Sivaganga, Tenkasi, Theni, Thiruvarur, Virudhunagar districts of Tamil Nadu",
+              "state": "Tamil Nadu"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IN-1796208186322007_43",
+      "feedId": "1796208186322007",
+      "sender": "IMD-Chennai",
+      "sent": "2026-12-02T16:12:23+05:30",
+      "msgType": "Alert",
+      "source_url": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1796208186322007",
+      "info": [
+        {
+          "language": "en-IN",
+          "category": "Met",
+          "event": "Moderate Rain",
+          "severity": "Moderate",
+          "expires": "2026-12-02T19:00:00+05:30",
+          "headline": "Light to Moderate Rain with thunderstorm and lightning is likely to occur at isolated places over Kallakurichi, Kanniyakumari, Perambalur, Pudukkottai, Ramanathapuram, Salem, Sivaganga, Tenkasi, Thanjavur, Thoothukkudi, Tiruchirappalli, Tirunelveli, Tiruvannamalai in next 3 hours.",
+          "areas": [
+            {
+              "areaDesc": "Kallakurichi, Kanniyakumari, Perambalur, Pudukkottai, Ramanathapuram, Salem, Sivaganga, Tenkasi, Thanjavur, Thoothukkudi, Tiruchirappalli, Tirunelveli, Tiruvannamalai districts of Tamil Nadu",
+              "state": "Tamil Nadu"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IN-1796203886923008_8",
+      "feedId": "1796203886923008",
+      "sender": "Andhra-Pradesh-SDMA",
+      "sent": "2026-12-02T15:01:26+05:30",
+      "msgType": "Alert",
+      "source_url": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1796203886923008",
+      "info": [
+        {
+          "language": "en-IN",
+          "category": "Met",
+          "event": "Lightning",
+          "severity": "Severe",
+          "expires": "2026-12-02T17:00:00+05:30",
+          "headline": "There is a possibility of lightning in your area. During thunderstorms, avoid trees, towers, poles, fields, and open spaces. Seek shelter in safe buildings - Andhra Pradesh Government.",
+          "areas": [
+            {
+              "areaDesc": "tpt-srikalahasti Mandal",
+              "state": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IN-1796203265329008_8",
+      "feedId": "1796203265329008",
+      "sender": "Andhra-Pradesh-SDMA",
+      "sent": "2026-12-02T14:51:05+05:30",
+      "msgType": "Alert",
+      "source_url": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1796203265329008",
+      "info": [
+        {
+          "language": "en-IN",
+          "category": "Met",
+          "event": "Lightning",
+          "severity": "Severe",
+          "expires": "2026-12-02T16:50:00+05:30",
+          "headline": "There is a possibility of lightning in your area. During thunderstorms, avoid trees, towers, poles, fields, and open spaces. Seek shelter in safe buildings - Andhra Pradesh Government.",
+          "areas": [
+            {
+              "areaDesc": "tpt-venkatagiri Mandal",
+              "state": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "summary": "Why the India Disaster Alerts API exists: NDMA SACHET CAP alerts as JSON and GeoJSON, who built it, and how to report issues.",
+  "problem": "NDMA SACHET publishes weather and disaster alerts as an RSS feed of the latest 100 items, each linking to separate CAP 1.2 XML and lat,lon polygon XML files. Applications needing filtered JSON, LGD district codes, GeoJSON polygons, or archived alerts have to fetch and parse those XML files repeatedly.",
+  "whyBuilt": "I built this API so developers can query active and archived SACHET warnings as clean JSON and GeoJSON with no API key. Every alert links back to the official SACHET CAP XML and states clearly that this service is a developer mirror, not an official warning channel.",
+  "audiences": [
+    "Civic tech and logistics developers",
+    "Home automation and alert-bot authors",
+    "Disaster-response researchers and journalists"
+  ],
+  "howMade": "Active alert queries fetch the public-domain SACHET RSS and CAP 1.2 XML feeds with a 60-second cache, map area descriptions to LGD state and district codes, convert polygons to GeoJSON FeatureCollections, and archive new alerts every 15 minutes to monthly NDJSON files.",
+  "updated": "2026-12-03"
+}

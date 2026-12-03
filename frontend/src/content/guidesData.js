@@ -1,0 +1,90 @@
+export const GUIDES = [
+  {
+    id: 'filtering-active-sachet-alerts-by-district',
+    title: 'Filtering Active SACHET Alerts by State, District, and Severity',
+    seoTitle: 'Filter Active SACHET Alerts — India Disaster Alerts API',
+    summary:
+      'How /v1/alerts/active maps CAP areaDesc strings to LGD codes, preserves multilingual info blocks, and excludes expired warnings.',
+    date: '2026-12-03',
+    readTime: '4 min read',
+    sections: [
+      {
+        heading: 'Live feed filtering and LGD enrichment',
+        paragraphs: [
+          'GET /v1/alerts/active fetches the public-domain NDMA SACHET RSS feed and resolves each alert CAP XML with a 60-second edge cache. Any alert whose expires timestamp has passed is excluded from the active list.',
+          'Each CAP area block is matched against India Local Government Directory (LGD) state and district codes so applications can filter by state or district consistently even when CAP areaDesc formatting varies across IMD centres and state SDMAs.',
+        ],
+        code: `curl -s "https://india-disaster-alerts-api.vercel.app/v1/alerts/active?severity=Moderate&limit=2"`,
+        responseSnippet: `{
+  "success": true,
+  "data": [
+    {
+      "id": "IN-1796266813396041_41",
+      "feedId": "1796266813396041",
+      "sender": "Puducherry-SDMA",
+      "msgType": "Update",
+      "source_url": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1796266813396041",
+      "disclaimer": "Mirror of NDMA SACHET alerts for developers. Not an official warning channel; follow the linked source and local authorities.",
+      "info": [
+        {
+          "language": "en-IN",
+          "category": "Met",
+          "event": "Moderate Rain",
+          "severity": "Moderate",
+          "expires": "2026-12-03T11:00:00+05:30"
+        }
+      ]
+    }
+  ]
+}`,
+      },
+      {
+        heading: 'Multilingual alerts and life-safety attribution',
+        paragraphs: [
+          'Many SDMA bulletins publish separate CAP info blocks in regional languages or Hindi alongside English. For example, alert 1796195073074038 from Andaman-and-Nicobar-SDMA carries both HI and en-IN info blocks.',
+          'Every response item includes sent, expires, source_url, and the mandatory mirror disclaimer so downstream apps always link back to the official SACHET record.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'alert-polygons-geojson-and-branch-archive',
+    title: 'Fetching Alert Polygons as GeoJSON and Querying the Archive',
+    seoTitle: 'Alert GeoJSON & Archive Guide — India Disaster Alerts API',
+    summary:
+      'Converting SACHET lat,lon polygon XML into RFC 7946 [lon, lat] GeoJSON FeatureCollections and querying 15-minute monthly NDJSON archives.',
+    date: '2026-12-03',
+    readTime: '3 min read',
+    sections: [
+      {
+        heading: 'Polygon coordinate order conversion',
+        paragraphs: [
+          'CAP 1.2 polygon strings encode points as latitude,longitude pairs, whereas GeoJSON requires [longitude, latitude] arrays with closed rings where the first and last coordinate match.',
+          'Calling GET /v1/alerts/:id/area.geojson fetches FetchPolygonXMLFile for that alert, swaps every coordinate pair to [lon, lat], closes any open ring, and returns a standard GeoJSON FeatureCollection.',
+        ],
+        code: `curl -s "https://india-disaster-alerts-api.vercel.app/v1/alerts/1796266813396041/area.geojson"`,
+        responseSnippet: `{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "identifier": "IN-1796266813396041_41", "polygonIndex": 0 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[79.85302, 10.937997], [79.852951, 10.936679]]]
+      }
+    }
+  ]
+}`,
+      },
+      {
+        heading: 'Querying archived alerts across 31-day windows',
+        paragraphs: [
+          'Because the SACHET RSS feed keeps only the latest ~100 alerts, a scheduled workflow appends unseen alerts every 15 minutes to archive/YYYY-MM.ndjson on a dedicated non-deploying archive branch.',
+          'Use GET /v1/alerts?from=<iso>&to=<iso>&state=&event= to query historical alerts across up to 31 days per request.',
+        ],
+        code: `curl -s "https://india-disaster-alerts-api.vercel.app/v1/alerts?from=2026-12-01T00:00:00Z&to=2026-12-03T23:59:59Z&limit=5"`,
+      },
+    ],
+  },
+];

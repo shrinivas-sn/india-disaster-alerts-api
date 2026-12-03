@@ -7,6 +7,11 @@
     "license": {
       "name": "Public Domain (NDMA SACHET RSS)",
       "url": "https://sachet.ndma.gov.in/"
+    },
+    "contact": {
+      "name": "Shrinivas Nemagoudar",
+      "url": "https://india-disaster-alerts-api.vercel.app/about#contact",
+      "email": "contact@shrinivasn.com"
     }
   },
   "servers": [
@@ -19,37 +24,61 @@
     "/health": {
       "get": {
         "summary": "Service health and active alert count",
-        "responses": { "200": { "description": "Health check JSON" } }
+        "responses": {
+          "200": {
+            "description": "Health check JSON"
+          }
+        }
       }
     },
     "/v1/alerts/active": {
       "get": {
         "summary": "Active unexpired SACHET alerts (60s edge cache)",
-        "responses": { "200": { "description": "Active CAP alerts" } }
+        "responses": {
+          "200": {
+            "description": "Active CAP alerts"
+          }
+        }
       }
     },
     "/v1/alerts": {
       "get": {
         "summary": "Archived SACHET alerts (max 31-day span)",
-        "responses": { "200": { "description": "Archived CAP alerts" } }
+        "responses": {
+          "200": {
+            "description": "Archived CAP alerts"
+          }
+        }
       }
     },
     "/v1/alerts/{id}": {
       "get": {
         "summary": "Single parsed CAP alert",
-        "responses": { "200": { "description": "CAP alert object" } }
+        "responses": {
+          "200": {
+            "description": "CAP alert object"
+          }
+        }
       }
     },
     "/v1/alerts/{id}/area.geojson": {
       "get": {
         "summary": "GeoJSON FeatureCollection polygon for an alert",
-        "responses": { "200": { "description": "GeoJSON FeatureCollection" } }
+        "responses": {
+          "200": {
+            "description": "GeoJSON FeatureCollection"
+          }
+        }
       }
     },
     "/v1/senders": {
       "get": {
         "summary": "Distinct IMD and SDMA alert senders",
-        "responses": { "200": { "description": "Sender list" } }
+        "responses": {
+          "200": {
+            "description": "Sender list"
+          }
+        }
       }
     }
   }
