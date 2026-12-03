@@ -161,7 +161,6 @@ export function createApp(options = {}) {
     try {
       const fc = await service.getAlertGeoJson(req.params.id);
       res.setHeader("Cache-Control", "public, max-age=0, s-maxage=3600");
-      res.setHeader("Content-Type", "application/geo+json; charset=utf-8");
       res.status(200).json(fc);
     } catch (err) {
       next(err);

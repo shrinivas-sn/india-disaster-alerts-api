@@ -87,4 +87,30 @@ export const GUIDES = [
       },
     ],
   },
+  {
+    id: 'monitoring-imd-and-sdma-senders-with-cap',
+    title: 'Inspecting Official IMD and SDMA Issuers via /v1/senders',
+    seoTitle: 'IMD & SDMA Issuers Guide — India Disaster Alerts API',
+    summary:
+      'Discover active issuing meteorological centres and state SDMAs on SACHET and inspect individual CAP 1.2 records cleanly.',
+    date: '2026-12-03',
+    readTime: '3 min read',
+    sections: [
+      {
+        heading: 'Listing issuers with GET /v1/senders',
+        paragraphs: [
+          'Each SACHET alert originates from either an India Meteorological Department regional centre or a State Disaster Management Authority such as Puducherry-SDMA or Maharashtra-SDMA.',
+          'Every item retains its source_url linking directly to the official SACHET FetchXMLFile record and excludes non-CAP advisories or custom weather forecasts, reminding developers that this API is a mirror and not an official life-safety command channel.',
+        ],
+        code: `curl -s "https://india-disaster-alerts-api.vercel.app/v1/senders"`,
+      },
+      {
+        heading: 'Fetching one CAP bulletin by identifier',
+        paragraphs: [
+          'Pass either the feed identifier or composite CAP identifier to GET /v1/alerts/:id to retrieve parsed headline, instruction, effective/expires timestamps, and mapped LGD district codes.',
+        ],
+        code: `curl -s "https://india-disaster-alerts-api.vercel.app/v1/alerts/1796266813396041"`,
+      },
+    ],
+  },
 ];

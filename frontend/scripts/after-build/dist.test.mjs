@@ -19,6 +19,7 @@ test('dist contains prerendered pages and 404.html with filled #root and noindex
     'about/index.html',
     'guides/filtering-active-sachet-alerts-by-district/index.html',
     'guides/alert-polygons-geojson-and-branch-archive/index.html',
+    'guides/monitoring-imd-and-sdma-senders-with-cap/index.html',
     '404.html',
   ];
 
