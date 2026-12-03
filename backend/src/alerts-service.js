@@ -230,6 +230,7 @@ export function createAlertsService(options = {}) {
       }
     }
 
+    if (archiveCache.size >= 24) archiveCache.clear();
     archiveCache.set(month, { expiresAt: nowMs + ARCHIVE_CACHE_MS, alerts });
     return alerts;
   }
@@ -364,7 +365,15 @@ export function createAlertsService(options = {}) {
       if (!/^\d+$/.test(numeric)) {
         throw new ApiError(404, "NOT_FOUND", `Alert '${ref}' polygon not found`);
       }
-      const xml = await fetcher.fetchPolygonXml(numeric);
+      let xml;
+      try {
+        xml = await fetcher.fetchPolygonXml(numeric);
+      } catch (err) {
+        if (/^HTTP 40[04]/.test(String(err?.message || ""))) {
+          throw new ApiError(404, "NOT_FOUND", `Polygon XML not found for alert '${ref}'`);
+        }
+        throw err;
+      }
       if (!xml) {
         throw new ApiError(404, "NOT_FOUND", `Polygon XML not found for alert '${ref}'`);
       }

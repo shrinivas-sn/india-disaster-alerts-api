@@ -2,7 +2,7 @@
 
 Free, keyless JSON and GeoJSON REST API for official NDMA SACHET CAP 1.2 disaster and weather alerts across India.
 
-Status: built (awaiting quality gates)
+Status: prod-audit-passed (awaiting owner deploy)
 
 Mirror of NDMA SACHET alerts for developers. Not an official warning channel; follow the linked source and local authorities.
 

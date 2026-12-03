@@ -16,7 +16,22 @@ Append-only record of design, architecture, build, and quality-gate decisions.
 
 ## 2026-12-03 — Quality Gates & Verification Audit (Task 2.4)
 
-- **no-ai-slop attempt 1:** STARTED
-- **no-ai-slop-writing attempt 1:** STARTED
-- **security-review attempt 1:** STARTED
-- **prod-bug-auditor attempt 1:** STARTED
+- **no-ai-slop attempt 1:** PASS — "Civil Emergency Bulletin" palette (`#F6F7F9` canvas, `#16202A` ink, `#9A5B00` accent), semantic WCAG AA severity badges, zero gradients/glassmorphism/boilerplate hero copy.
+- **no-ai-slop-writing attempt 1:** PASS — Concise developer guides citing verified CAP IDs (`1796266813396041`, `1796195073074038`) and real RFC 7946 / CAP 1.2 behaviour, zero AI-filler clichés.
+- **security-review attempt 1:** PASS — Fixed `archiveCache` unbounded growth (`>= 24` clear) and `getAlertGeoJson` HTTP 400/404 upstream mapping (`ApiError(404)` instead of 500) in `backend/src/alerts-service.js`; `x-powered-by` disabled, security headers set (`nosniff`, `DENY`, `strict-origin-when-cross-origin`), parameter lengths/types strictly bounded, 31-day archive limit enforced, generic 500 errors with zero stack leaks.
+- **prod-bug-auditor attempt 1:** PASS (scorecard >= 4/5 across all 8 dimensions; 0 critical/high findings).
+- **Pipeline & Browser Verification (post-final-edit):**
+  - `npm run verify`: PASS (`9/9` backend+ingest tests, `3/3` SSR tests, `2/2` dist tests, `verify:seo` `0 errors, 0 warnings`).
+  - `real-data-gate.js`: PASS (`0 finding(s)`).
+  - `manifest.js validate`: `valid: api.json`.
+  - `sync-identity.js --check`: `OK 1 projects`.
+  - Offline probes (`portal-routing-config`, `no-localhost-source`, `license-file`, `guide-claims`): all PASS.
+  - Playwright Edge (`1280x800` desktop + `390x844` mobile across `/, /playground, /docs, /about, /guides, /status`): `0` console errors, `0` page errors, `0px` horizontal overflow, Playground live query returned `json_len=9727`.
+
+### Live Parity Check — 3 Non-First Alerts Side by Side (RSS -> CAP XML -> `/v1/alerts/active`)
+
+| Feed ID | `/v1/alerts/active` JSON | Live SACHET `FetchXMLFile` CAP XML |
+|---|---|---|
+| `1795682989722014` | `id: "IN-1795682989722014_14"`, `sender: "Himachal-Pradesh-SDMA"`, `sent: "2026-11-26T15:30:36+05:30"`, `event: "Pre Fire Alert"`, `severity: "Severe"`, `expires: "2026-12-03T14:14:00+05:30"` | Exact match across `<identifier>`, `<senderName>`, `<sent>`, `<event>`, `<severity>`, `<expires>` |
+| `1795682989634011` | `id: "IN-1795682989634011_11"`, `sender: "Jammu-and-Kashmir-SDMA"`, `sent: "2026-11-26T14:51:12+05:30"`, `event: "Pre Fire Alert"`, `severity: "Severe"`, `expires: "2026-12-03T14:14:00+05:30"` | Exact match across `<identifier>`, `<senderName>`, `<sent>`, `<event>`, `<severity>`, `<expires>` |
+| `1795682989806021` | `id: "IN-1795682989806021_21"`, `sender: "Madhya-Pradesh-SDMA"`, `sent: "2026-11-26T14:25:06+05:30"`, `event: "Pre Fire Alert"`, `severity: "Severe"`, `expires: "2026-12-03T14:14:00+05:30"` | Exact match across `<identifier>`, `<senderName>`, `<sent>`, `<event>`, `<severity>`, `<expires>` |
