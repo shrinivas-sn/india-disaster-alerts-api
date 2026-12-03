@@ -43,6 +43,20 @@
   ],
   "submission": {
     "terms": ["india disaster alerts api", "ndma sachet api", "imd weather alerts india"],
-    "targets": []
+    "targets": [
+      {
+        "repo": "public-apis/public-apis",
+        "pr": null,
+        "row": {
+          "title": "India Disaster Alerts",
+          "url": "https://india-disaster-alerts-api.vercel.app/docs",
+          "description": "Official NDMA SACHET CAP 1.2 disaster and weather alerts across India in JSON",
+          "category": "Weather",
+          "auth": "No",
+          "https": "Yes",
+          "cors": "Yes"
+        }
+      }
+    ]
   }
 }
