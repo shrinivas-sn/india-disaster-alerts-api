@@ -7,6 +7,7 @@ import { createApp } from "../src/app.js";
 import { DISCLAIMER_TEXT } from "../src/alerts-service.js";
 import { parseCap } from "../../ingest/cap.js";
 import { mapAreasToLgd } from "../../ingest/area.js";
+import { parseRssFeed } from "../../ingest/sachet.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const fixturesDir = path.resolve(__dirname, "..", "..", "test", "fixtures");
@@ -157,4 +158,20 @@ test("Known truths: 5 real SACHET CAP facts and LGD mappings verified", async ()
   // 5. Uttarakhand 9 districts including US Nagar -> Udham Singh Nagar
   const uk = byFeed.get("1795654079613009").info[0].areas[0].lgd.districts;
   assert.ok(uk.some((d) => d.name === "Udham Singh Nagar"));
+});
+
+test("parseRssFeed supports both SACHET XSLT HTML and native RSS XML", () => {
+  const html = `<html><body><dl>
+    <dd><a href="https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1796292984576014">Fire Risk Alert</a></dd>
+    <dt><br><span class="comments">Thu, 03 Dec 2026 10:53:32 GMT</span></dt>
+  </dl><div id="footer">public domain</div></body></html>`;
+  const parsedHtml = parseRssFeed(html);
+  assert.equal(parsedHtml.copyright, "public domain");
+  assert.equal(parsedHtml.items.length, 1);
+  assert.equal(parsedHtml.items[0].feedId, "1796292984576014");
+
+  const xml = `<?xml version="1.0"?><rss><channel><copyright>public domain</copyright><item><title>Rain</title><link>https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1796266813396041</link><pubDate>Thu, 03 Dec 2026 08:00:00 GMT</pubDate></item></channel></rss>`;
+  const parsedXml = parseRssFeed(xml);
+  assert.equal(parsedXml.copyright, "public domain");
+  assert.equal(parsedXml.items[0].feedId, "1796266813396041");
 });

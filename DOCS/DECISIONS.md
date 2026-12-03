@@ -35,3 +35,8 @@ Append-only record of design, architecture, build, and quality-gate decisions.
 | `1795682989722014` | `id: "IN-1795682989722014_14"`, `sender: "Himachal-Pradesh-SDMA"`, `sent: "2026-11-26T15:30:36+05:30"`, `event: "Pre Fire Alert"`, `severity: "Severe"`, `expires: "2026-12-03T14:14:00+05:30"` | Exact match across `<identifier>`, `<senderName>`, `<sent>`, `<event>`, `<severity>`, `<expires>` |
 | `1795682989634011` | `id: "IN-1795682989634011_11"`, `sender: "Jammu-and-Kashmir-SDMA"`, `sent: "2026-11-26T14:51:12+05:30"`, `event: "Pre Fire Alert"`, `severity: "Severe"`, `expires: "2026-12-03T14:14:00+05:30"` | Exact match across `<identifier>`, `<senderName>`, `<sent>`, `<event>`, `<severity>`, `<expires>` |
 | `1795682989806021` | `id: "IN-1795682989806021_21"`, `sender: "Madhya-Pradesh-SDMA"`, `sent: "2026-11-26T14:25:06+05:30"`, `event: "Pre Fire Alert"`, `severity: "Severe"`, `expires: "2026-12-03T14:14:00+05:30"` | Exact match across `<identifier>`, `<senderName>`, `<sent>`, `<event>`, `<severity>`, `<expires>` |
+
+## 2026-12-03 — Live SACHET HTML XSLT Feed Compatibility Fix
+
+- **Root Cause Found via GitHub Actions `archive.yml` run `47100410777`:** `https://sachet.ndma.gov.in/cap_public_website/rss/rss_india.xml` switched to returning server-rendered HTML (`<META>`, `<br>`, `<dl><dd><a href="...FetchXMLFile?identifier=...">`, `<div id="footer">public domain</div>`), causing `fast-xml-parser` to fail with `Maximum nested tags exceeded`.
+- **Fix:** Updated `parseRssFeed()` in `ingest/sachet.js` to parse both SACHET's server-rendered HTML `<dd>/<dt>` listing and standard `<rss><channel>` XML, with test coverage in `backend/test/api.test.js`.

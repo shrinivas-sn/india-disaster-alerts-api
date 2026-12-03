@@ -33,8 +33,33 @@ async function fetchTextWithRetry(url, fetchImpl = fetch, retries = 3) {
   throw lastErr;
 }
 
-export function parseRssFeed(rssXml) {
-  const doc = rssParser.parse(rssXml);
+export function parseRssFeed(rssOrHtml) {
+  const raw = String(rssOrHtml || "");
+  if (!/<rss\b/i.test(raw) && /FetchXMLFile\?identifier=/i.test(raw)) {
+    const items = [];
+    const seen = new Set();
+    const blockRegex =
+      /<dd>\s*<a[^>]+href="([^"]*FetchXMLFile\?identifier=([A-Za-z0-9_-]+))"[^>]*>([\s\S]*?)<\/a>\s*<\/dd>(?:\s*<dt>[\s\S]*?(?:<span class="comments">([\s\S]*?)<\/span>)?[\s\S]*?<\/dt>)?/gi;
+    let match;
+    while ((match = blockRegex.exec(raw)) !== null) {
+      const feedId = match[2];
+      if (seen.has(feedId)) continue;
+      seen.add(feedId);
+      items.push({
+        feedId,
+        link: match[1].trim(),
+        title: match[3].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(),
+        pubDate: String(match[4] || "").trim(),
+      });
+    }
+    const footerMatch = raw.match(/<div\s+id="footer">([\s\S]*?)<\/div>/i);
+    return {
+      copyright: footerMatch ? footerMatch[1].replace(/<[^>]+>/g, "").trim() : "public domain",
+      items,
+    };
+  }
+
+  const doc = rssParser.parse(raw);
   const channel = doc?.rss?.channel;
   if (!channel) throw new Error("Invalid SACHET RSS: missing channel");
   const rawItems = channel.item
