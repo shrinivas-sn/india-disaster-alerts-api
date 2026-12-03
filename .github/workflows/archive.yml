@@ -1,0 +1,59 @@
+name: Archive SACHET Alerts
+
+on:
+  schedule:
+    # Off-peak 15-minute cadence per D5; writes only to the non-deploying archive branch.
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch: {}
+
+concurrency:
+  group: sachet-archive
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout main for ingest scripts
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js 22.x
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22.x'
+          cache: 'npm'
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci --omit=dev --no-audit --no-fund
+
+      - name: Fetch existing archive branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin archive >/dev/null 2>&1; then
+            git fetch origin archive:archive
+            git worktree add ../archive-work archive
+          else
+            git worktree add --orphan -b archive ../archive-work
+          fi
+
+      - name: Append new SACHET alerts to monthly NDJSON
+        run: |
+          node ingest/archive.js --out-dir ../archive-work/archive
+
+      - name: Commit and push archive only if changed
+        working-directory: ../archive-work
+        run: |
+          git add archive/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(archive): append SACHET alerts ($(date -u +%Y-%m-%dT%H:%MZ))"
+            git push origin archive
+          else
+            echo "No new alerts to archive."
+          fi

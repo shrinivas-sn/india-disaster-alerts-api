@@ -15,16 +15,34 @@
     "Historical alerts prior to the 15-minute archive start",
     "Custom weather forecasts or non-CAP advisories"
   ],
-  "stack": null,
-  "deploy": {
-    "portal_url": null,
-    "api_base_url": null,
-    "health_path": null,
-    "warmup_path": null
+  "stack": {
+    "runtime": "node22",
+    "backend": "express5-xml",
+    "frontend": "react18-vite5",
+    "storage": "archive-branch-ndjson"
   },
-  "routes": [],
+  "deploy": {
+    "portal_url": "https://india-disaster-alerts-api.vercel.app",
+    "api_base_url": "https://india-disaster-alerts-api.vercel.app",
+    "health_path": "/health",
+    "warmup_path": "/v1/alerts/active?limit=5"
+  },
+  "routes": [
+    { "path": "/", "base": "portal", "kind": "page" },
+    { "path": "/docs", "base": "portal", "kind": "page" },
+    { "path": "/playground", "base": "portal", "kind": "page" },
+    { "path": "/guides", "base": "portal", "kind": "page" },
+    { "path": "/status", "base": "portal", "kind": "page" },
+    { "path": "/about", "base": "portal", "kind": "page" },
+    { "path": "/v1/alerts/active", "base": "api", "kind": "api" },
+    { "path": "/v1/alerts", "base": "api", "kind": "api" },
+    { "path": "/v1/alerts/1796266813396041", "base": "api", "kind": "api" },
+    { "path": "/v1/alerts/1796266813396041/area.geojson", "base": "api", "kind": "api" },
+    { "path": "/v1/senders", "base": "api", "kind": "api" },
+    { "path": "/health", "base": "api", "kind": "api" }
+  ],
   "submission": {
-    "terms": [],
+    "terms": ["india disaster alerts api", "ndma sachet api", "imd weather alerts india"],
     "targets": []
   }
 }
