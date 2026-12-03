@@ -4,7 +4,7 @@
   "name": "India Disaster Alerts API",
   "one_liner": "Free, keyless JSON and GeoJSON REST API for official NDMA SACHET CAP 1.2 disaster and weather alerts across India.",
   "category": "Weather",
-  "repo": null,
+  "repo": "https://github.com/shrinivas-sn/india-disaster-alerts-api",
   "source": {
     "name": "National Disaster Management Authority (NDMA) SACHET CAP Feed",
     "url": "https://sachet.ndma.gov.in/",

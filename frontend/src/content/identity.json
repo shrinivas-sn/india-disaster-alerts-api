@@ -58,7 +58,7 @@
   "project": {
     "slug": "india-disaster-alerts",
     "name": "India Disaster Alerts API",
-    "repo": "",
+    "repo": "https://github.com/shrinivas-sn/india-disaster-alerts-api",
     "portal": "https://india-disaster-alerts-api.vercel.app",
     "sourceName": "National Disaster Management Authority (NDMA) SACHET CAP Feed",
     "sourceUrl": "https://sachet.ndma.gov.in/",
