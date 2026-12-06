@@ -12,9 +12,6 @@ export default function DocsPage() {
         <p className="hero-lead">
           All routes live under <code>/v1</code>, require no API key, send <code>Access-Control-Allow-Origin: *</code>, and enforce 100 requests per 15 minutes per IP.
         </p>
-        <p className="section-sub">
-          Machine-readable specs: <a href="/openapi.json">openapi.json</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a>
-        </p>
       </section>
 
       <section className="card">
