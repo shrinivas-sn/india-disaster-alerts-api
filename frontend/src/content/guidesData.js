@@ -1,3 +1,5 @@
+import snapshot from '../generated/snapshot.json';
+
 export const GUIDES = [
   {
     id: 'filtering-active-sachet-alerts-by-district',
@@ -110,6 +112,31 @@ export const GUIDES = [
           'Pass either the feed identifier or composite CAP identifier to GET /v1/alerts/:id to retrieve parsed headline, instruction, effective/expires timestamps, and mapped LGD district codes.',
         ],
         code: `curl -s "https://india-disaster-alerts-api.vercel.app/v1/alerts/1796266813396041"`,
+      },
+    ],
+  },
+  {
+    id: 'what-is-ndma-sachet',
+    title: 'NDMA SACHET: What It Is and How to Read Its Alerts',
+    seoTitle: 'What Is NDMA SACHET? Full Form, Portal and Alerts',
+    summary: `What NDMA SACHET is, who sends Common Alerting Protocol (CAP 1.2) warnings, and how to query ${snapshot.meta.alert_count} snapshot alerts across ${snapshot.meta.sender_count} senders as JSON.`,
+    date: '2026-12-12',
+    readTime: '4 min read',
+    sections: [
+      {
+        heading: 'What is NDMA SACHET?',
+        paragraphs: [
+          'SACHET (https://sachet.ndma.gov.in/) is the National Disaster Alert Portal operated by India\'s National Disaster Management Authority (NDMA, https://ndma.gov.in/, checked 12/12/2026) on the ITU Common Alerting Protocol (CAP 1.2) standard.',
+          'Developed indigenously by the Centre for Development of Telematics (C-DOT) as India\'s integrated pan-India public alert platform, SACHET disseminates geo-targeted weather and hazard warnings (cyclones, floods, heavy rain, lightning, avalanches, tsunamis) across 12+ Indian languages via SMS, cell broadcast, mobile apps, and the public web portal.',
+        ],
+      },
+      {
+        heading: 'Who issues alerts and how /v1/senders lists them',
+        paragraphs: [
+          `Alerts originate only from authorized government agencies—including IMD centres, the Central Water Commission (CWC), INCOIS, DGRE, Forest Survey of India (FSI), and State/UT Disaster Management Authorities (SDMAs). In the current build snapshot, there are ${snapshot.meta.alert_count} alerts across ${snapshot.meta.sender_count} senders and ${snapshot.meta.state_count} states and UTs.`,
+          'Every item exposed by GET /v1/senders and GET /v1/alerts/active carries its direct official SACHET FetchXMLFile source_url and mandatory mirror disclaimer, reminding developers that official life-safety actions must follow local authorities and the linked SACHET record.',
+        ],
+        code: `curl -s "https://india-disaster-alerts-api.vercel.app/v1/senders"`,
       },
     ],
   },
