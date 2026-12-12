@@ -47,7 +47,7 @@ export default function HomePage() {
   return (
     <div className="page-stack">
       <section className="hero card">
-        <h1>India Disaster Alerts API</h1>
+        <h1>India Disaster Alerts API (NDMA SACHET)</h1>
         <p className="hero-lead">
           Keyless JSON and GeoJSON REST API over official NDMA SACHET Common Alerting Protocol (CAP 1.2) weather and disaster warnings across India, with LGD area codes and 15-minute monthly archives.
         </p>

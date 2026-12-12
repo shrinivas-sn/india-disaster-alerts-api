@@ -1,8 +1,8 @@
 export const PAGE_META = {
   '/': {
-    title: 'India Disaster Alerts API: NDMA SACHET CAP',
+    title: 'NDMA SACHET Alerts API — Free India Disaster Alerts',
     description:
-      'Free, keyless JSON and GeoJSON REST API for official NDMA SACHET CAP 1.2 weather and disaster alerts across India.',
+      'Free, keyless JSON and GeoJSON API for official NDMA SACHET disaster and weather alerts across India, with active alerts by state and district.',
   },
   '/docs': {
     title: 'API Docs — India Disaster Alerts API (/v1)',
