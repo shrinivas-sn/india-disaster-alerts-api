@@ -46,7 +46,7 @@
     "targets": [
       {
         "repo": "public-apis/public-apis",
-        "pr": 9820,
+        "pr": null,
         "row": {
           "title": "India Disaster Alerts",
           "url": "https://india-disaster-alerts-api.vercel.app/docs",
